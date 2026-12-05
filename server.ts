@@ -589,6 +589,13 @@ app.use((err: any, req: any, res: any, next: any) => {
 });
 
 async function startServer() {
+  const KALAK_FORM_URL =
+    "https://docs.google.com/forms/u/1/d/e/1FAIpQLSdwFm5ngbvzAPtMmIOhKNBMakZa6Du_k80F4KfpuQzNsNfIyQ/viewform";
+
+  app.get(["/kalak", "/kalak/"], (_req, res) => {
+    res.redirect(302, KALAK_FORM_URL);
+  });
+
   app.use('/uploads', express.static(UPLOADS_DIR));
 
   if (process.env.NODE_ENV !== "production") {
